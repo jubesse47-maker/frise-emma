@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emma, notre frise</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #fbf7f4;
+      --paper: #fffdfb;
+      --ink: #1f1b18;
+      --muted: #6d625d;
+      --line: #e3d7cf;
+      --rose: #b23a58;
+      --teal: #216b64;
+      --blue: #2c5871;
+      --gold: #a86c22;
+      --soft-rose: #fff0f3;
+      --soft-teal: #edf7f5;
+      --soft-gold: #fff5e6;
+      --shadow: 0 22px 70px rgba(66, 44, 36, 0.12);
+      --small-shadow: 0 14px 36px rgba(66, 44, 36, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      letter-spacing: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(178, 58, 88, 0.08), transparent 28%),
+        linear-gradient(315deg, rgba(33, 107, 100, 0.08), transparent 30%),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #eadfd7;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 34px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(360px, 1.04fr);
+      gap: 34px;
+      align-items: center;
+      padding: 34px 0 38px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow,
+    .chapter-label,
+    .event-date,
+    .place {
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 12px 0 20px;
+      font-size: clamp(2.55rem, 6vw, 5.6rem);
+      line-height: 0.98;
+    }
+
+    .lead {
+      max-width: 650px;
+      margin: 0;
+      color: #3a332f;
+      font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+    }
+
+    .dedication {
+      margin-top: 26px;
+      padding: 18px 20px;
+      border-left: 3px solid var(--rose);
+      background: rgba(255, 253, 251, 0.72);
+      border-radius: 0 8px 8px 0;
+      color: #463b36;
+      box-shadow: 0 12px 28px rgba(66, 44, 36, 0.06);
+    }
+
+    .hero-gallery {
+      display: grid;
+      grid-template-columns: 1fr 0.64fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .hero-photo,
+    .hero-stack figure,
+    .image-frame {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #eadfd7;
+      box-shadow: var(--small-shadow);
+    }
+
+    .hero-photo {
+      aspect-ratio: 4 / 5;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-stack figure {
+      aspect-ratio: 1;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      padding: 14px 12px;
+      border: 1px solid rgba(227, 215, 207, 0.88);
+      border-radius: 8px;
+      background: rgba(255, 253, 251, 0.7);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      margin: 0 -18px;
+      padding: 10px 18px;
+      background: rgba(251, 247, 244, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(227, 215, 207, 0.86);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .nav a {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 11px;
+      background: rgba(255, 253, 251, 0.9);
+      color: #342d29;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+
+    .nav a:hover {
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    .intro-note {
+      max-width: 760px;
+      margin: 42px auto 30px;
+      text-align: center;
+      color: #403833;
+      font-size: 1.05rem;
+    }
+
+    .chapter {
+      margin-top: 56px;
+      scroll-margin-top: 78px;
+    }
+
+    .chapter-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(280px, 1fr);
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chapter h2 {
+      margin: 8px 0 0;
+      font-size: clamp(2rem, 4vw, 3.55rem);
+      line-height: 1.02;
+    }
+
+    .chapter-head p {
+      margin: 0;
+      color: #4a413c;
+      font-size: 1rem;
+    }
+
+    .events {
+      position: relative;
+      display: grid;
+      gap: 22px;
+      padding-left: 30px;
+    }
+
+    .events::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      border-radius: 10px;
+      background: linear-gradient(var(--rose), var(--gold), var(--teal), var(--blue));
+      opacity: 0.82;
+    }
+
+    .event {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
+      gap: 22px;
+      align-items: start;
+      padding: 22px;
+      border: 1px solid rgba(227, 215, 207, 0.96);
+      border-radius: 8px;
+      background: rgba(255, 253, 251, 0.82);
+      box-shadow: 0 12px 32px rgba(66, 44, 36, 0.07);
+    }
+
+    .event::before {
+      content: "";
+      position: absolute;
+      left: -30px;
+      top: 28px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--rose);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 1px rgba(178, 58, 88, 0.28);
+    }
+
+    .event:nth-child(4n + 2)::before {
+      background: var(--gold);
+    }
+
+    .event:nth-child(4n + 3)::before {
+      background: var(--teal);
+    }
+
+    .event:nth-child(4n + 4)::before {
+      background: var(--blue);
+    }
+
+    .event-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .place {
+      color: var(--gold);
+    }
+
+    .event h3 {
+      margin: 0 0 12px;
+      font-size: clamp(1.52rem, 2.5vw, 2.15rem);
+      line-height: 1.08;
+    }
+
+    .event p {
+      margin: 0 0 12px;
+      color: #3c342f;
+    }
+
+    .event p:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--soft-rose), var(--soft-teal));
+      color: #3f342f;
+      font-size: 0.96rem;
+    }
+
+    .detail strong {
+      color: var(--rose);
+    }
+
+    .images {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .images.count-1 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .images.count-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .image-frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      cursor: zoom-in;
+      border: 0;
+      padding: 0;
+    }
+
+    .image-frame.feature {
+      grid-column: span 2;
+      aspect-ratio: 5 / 4;
+    }
+
+    .image-frame.tall {
+      aspect-ratio: 3 / 4;
+    }
+
+    .image-frame.wide {
+      aspect-ratio: 5 / 4;
+    }
+
+    .image-frame:focus-visible {
+      outline: 3px solid rgba(178, 58, 88, 0.45);
+      outline-offset: 3px;
+    }
+
+    .letter {
+      margin: 62px auto 80px;
+      max-width: 860px;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 251, 0.88);
+      box-shadow: var(--small-shadow);
+    }
+
+    .letter h2 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+    }
+
+    .letter p {
+      margin: 0 0 14px;
+      color: #3b332e;
+      font-size: 1.04rem;
+    }
+
+    .signature {
+      margin-top: 20px;
+      color: var(--rose);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.32rem;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 26px;
+      background: rgba(25, 20, 17, 0.82);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      width: auto;
+      height: auto;
+      max-width: min(94vw, 1100px);
+      max-height: 88vh;
+      border-radius: 8px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+      object-fit: contain;
+    }
+
+    .close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+      font-size: 1.55rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .chapter-head,
+      .event {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 0;
+        padding-top: 22px;
+      }
+
+      .event {
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      body {
+        font-size: 15px;
+      }
+
+      .page {
+        width: min(100% - 22px, 560px);
+      }
+
+      .hero-gallery,
+      .images,
+      .images.count-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stack {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .nav a {
+        flex: 0 0 auto;
+      }
+
+      .events {
+        padding-left: 22px;
+      }
+
+      .events::before {
+        left: 5px;
+      }
+
+      .event::before {
+        left: -24px;
+      }
+
+      .image-frame.feature {
+        grid-column: auto;
+      }
+
+      .letter {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" id="top">
+      <div>
+        <div class="eyebrow">Juillet 2025 - mars 2026</div>
+        <h1>Emma, voilà notre histoire en photos</h1>
+        <p class="lead">J'ai repris nos images, les soirées floues, les voyages, les petits cafés, les dodos, les familles, les moments d'asso et les départs. Je voulais en faire une frise qui raconte ce qu'on était en train de devenir, même quand on ne s'en rendait pas encore compte.</p>
+        <div class="dedication">Il y a des photos parfaites, des photos beaucoup moins parfaites, et surtout des souvenirs qui ont pris plus de place que prévu. Celle-ci, c'est notre version.</div>
+        <div class="stats" aria-label="Quelques repères">
+          <div class="stat"><strong>9 mois</strong><span>du Lot au Pérou</span></div>
+          <div class="stat"><strong>27 moments</strong><span>gardés pour raconter l'essentiel</span></div>
+          <div class="stat"><strong>1 fil rouge</strong><span>on revenait toujours l'un vers l'autre</span></div>
+        </div>
+      </div>
+      <div class="hero-gallery" aria-label="Photos de couverture">
+        <figure class="hero-photo"><img src="assets/p301.jpg" alt="Nous deux à Paris, avec la Tour Eiffel derrière"></figure>
+        <div class="hero-stack">
+          <figure><img src="assets/p050.jpg" alt="Emma au premier restaurant ensemble"></figure>
+          <figure><img src="assets/p120.jpg" alt="Selfie sur le bateau à Tenerife"></figure>
+        </div>
+      </div>
+    </section>
+
+    <nav class="nav-wrap" aria-label="Chapitres">
+      <div class="nav">
+        <a href="#debuts">Les débuts</a>
+        <a href="#toulouse">Toulouse</a>
+        <a href="#tenerife">Tenerife</a>
+        <a href="#famille">Famille</a>
+        <a href="#voyages">Bordeaux & Paris</a>
+        <a href="#distance">Pérou</a>
+      </div>
+    </nav>
+
+    <p class="intro-note">J'ai gardé l'ordre des photos, mais j'ai surtout essayé de garder le sens : les moments où on était encore amis, ceux où quelque chose changeait, puis ceux où c'était déjà évident.</p>
+
+    <div id="chapters"></div>
+
+    <section class="letter" aria-label="Mot final">
+      <h2>Ce que je voulais te laisser</h2>
+      <p>En regardant tout ça, ce qui ressort le plus ce n'est pas seulement les voyages ou les grandes soirées. C'est le fait qu'on ait commencé dans des détails : une discussion à un anniversaire, une mission communication, un café, un bouquet, un repas gagné au loto, une pâte à pain pendant les révisions.</p>
+      <p>Et petit à petit, ces détails sont devenus notre histoire. On était parfois maladroits, parfois fatigués, parfois très loin, mais il y avait toujours cette façon de revenir à nous.</p>
+      <p>Cette frise n'est pas juste une suite de photos. C'est une manière de te dire que je me souviens, que je vois le chemin, et que j'ai hâte de continuer après le Pérou.</p>
+      <div class="signature">Avec toi, encore.</div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="close" type="button" aria-label="Fermer">×</button>
+    <img alt="">
+  </div>
+
+  <script>
+    const chapters = [
+      {
+        id: "debuts",
+        label: "Chapitre 1",
+        title: "Les débuts où rien n'était encore écrit",
+        intro: "Avant que ça ressemble à une histoire de couple, il y avait surtout des anniversaires, TSM, le BDS, des soirées et des moments où on se croisait sans toujours comprendre ce qui commençait.",
+        events: [
+          {
+            date: "25-26 juillet 2025",
+            place: "Le Lot",
+            title: "L'anniversaire des jumelles",
+            text: [
+              "On était à l'anniversaire d'Anaëlle et Océane, les jumelles. Il y a les robes, les sourires posés contre le mur, puis les selfies du soir un peu plus spontanés. Sur les photos, on voit surtout une fête entre amis ; dans l'histoire, c'est beaucoup plus que ça.",
+              "C'est là que notre amitié avec Emma a vraiment commencé à se créer. Rien n'était officiel, rien n'était évident, mais il y avait déjà cette facilité à être dans le même groupe, à rire, à se retrouver sans forcer."
+            ],
+            detail: "Le détail que j'aime : avec le recul, ce moment ressemble à un début qui ne voulait pas encore se faire remarquer.",
+            images: [
+              { src: "assets/p001.jpg", alt: "Emma avec Anaëlle et Océane" },
+              { src: "assets/p008.jpg", alt: "Selfie de soirée pendant l'anniversaire" },
+              { src: "assets/p012.jpg", alt: "Moment dehors pendant l'anniversaire" }
+            ]
+          },
+          {
+            date: "29 août 2025",
+            place: "TSM",
+            title: "Les JPO et la com",
+            text: [
+              "On était aux JPO de TSM. Emma était responsable communication, et elle m'avait recruté comme chargé communication après m'avoir convaincu à l'anniversaire des jumelles.",
+              "Les photos ont l'air simples, presque posées dans un coin d'école, mais elles comptent : c'est le moment où on s'est retrouvés dans quelque chose de concret, avec une mission, des messages à faire passer, des contenus à créer, et surtout une raison de passer du temps ensemble."
+            ],
+            detail: "Le détail que j'aime : au départ, c'était juste de la communication. En vrai, ça nous a rapprochés.",
+            images: [
+              { src: "assets/p015.jpg", alt: "Emma pendant les JPO" },
+              { src: "assets/p016.jpg", alt: "Emma pendant les JPO" }
+            ]
+          },
+          {
+            date: "27 septembre 2025",
+            place: "WEI",
+            title: "Encore potes, presque rien de plus",
+            text: [
+              "On était au WEI, encore seulement potes. Les photos au soleil ont cette ambiance de week-end étudiant : chaleur, groupe, fatigue, moments qui partent un peu dans tous les sens.",
+              "On ne se calculait pas encore énormément. Et justement, c'est marrant de voir ces images maintenant : on était déjà dans le même décor, mais l'histoire n'avait pas encore décidé d'aller vite."
+            ],
+            detail: "Le détail que j'aime : parfois les photos importantes ne montrent pas encore l'amour, elles montrent juste le terrain sur lequel il va arriver.",
+            images: [
+              { src: "assets/p017.jpg", alt: "Emma au WEI" },
+              { src: "assets/p018.jpg", alt: "Emma au WEI" }
+            ]
+          },
+          {
+            date: "30 septembre 2025",
+            place: "Match de basket",
+            title: "Le BDS, le basket et les contenus",
+            text: [
+              "On était avec le BDS, partenaire d'un match de basket. Tous les deux là pour faire de la com, prendre des photos, capter l'ambiance, faire exister l'événement.",
+              "Il y a la mascotte, les sourires, le côté un peu improbable de se retrouver à faire de la communication sportive ensemble. Pas encore un moment de couple, mais déjà un moment où nos chemins se croisaient vraiment."
+            ],
+            detail: "Le détail que j'aime : on apprenait à fonctionner côte à côte avant même de vraiment s'en rendre compte.",
+            images: [
+              { src: "assets/p019.jpg", alt: "Mascotte au match de basket" },
+              { src: "assets/p020.jpg", alt: "Emma avec la mascotte" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "toulouse",
+        label: "Chapitre 2",
+        title: "Toulouse, les signes qui deviennent évidents",
+        intro: "À partir d'octobre, les photos changent. Il y a encore les soirées et l'asso, mais il y a surtout des indices : un bouquet, un premier dodo, un restaurant, une cafetière, du pain pendant les révisions.",
+        events: [
+          {
+            date: "15 octobre 2025",
+            place: "Toulouse",
+            title: "La soirée avec Mila",
+            text: [
+              "On était en soirée ensemble, avec Mila. Emma pensait que je voulais draguer Mila, ce qui rend le souvenir assez drôle maintenant. Sur les photos, on sent la soirée toulousaine : la rue, la nuit, les poses un peu improvisées, les gens qui se cherchent sans vraiment le dire.",
+              "C'était encore une période de malentendus, de petits signaux pas toujours bien lus. Et c'est sûrement pour ça que ce moment mérite sa place : il raconte le flou d'avant, celui qui fait sourire une fois qu'on connaît la suite."
+            ],
+            detail: "Le détail que j'aime : on était déjà dans une petite comédie romantique, mais personne n'avait le script.",
+            images: [
+              { src: "assets/p023.jpg", alt: "Emma en soirée à Toulouse" },
+              { src: "assets/p024.jpg", alt: "Soirée avec Mila" },
+              { src: "assets/p026.jpg", alt: "Soirée avec Mila" }
+            ]
+          },
+          {
+            date: "22 octobre 2025",
+            place: "Anniversaire d'Emma",
+            title: "Le bouquet",
+            text: [
+              "On était autour de son anniversaire. Le bouquet, c'était celui qu'on lui avait offert. Les photos sont lumineuses, simples, presque sages : Emma avec les fleurs, ce sourire qui dit qu'elle est touchée même si tout n'est pas encore formulé.",
+              "Ce n'était peut-être qu'un bouquet pour un anniversaire. Mais dans la frise, ça ressemble à un premier geste qui dit déjà : tu comptes."
+            ],
+            detail: "Le détail que j'aime : parfois un bouquet raconte mieux les choses que nous.",
+            images: [
+              { src: "assets/p027.jpg", alt: "Emma avec son bouquet d'anniversaire" },
+              { src: "assets/p028.jpg", alt: "Emma avec son bouquet d'anniversaire" }
+            ]
+          },
+          {
+            date: "27 octobre 2025",
+            place: "Tous les deux",
+            title: "Premier dodo ensemble",
+            text: [
+              "On était tous les deux pour le premier dodo ensemble. Les photos sont sombres, pas cadrées comme un shooting, et c'est justement ce qui les rend vraies.",
+              "On y voit un moment simple, un peu fatigué, très proche. Pas besoin d'une grande mise en scène : ce souvenir tient dans la lumière basse, les têtes collées et cette impression de passer une limite douce entre l'amitié et autre chose."
+            ],
+            detail: "Le détail que j'aime : ce n'est pas une belle photo parfaite, c'est une belle preuve.",
+            images: [
+              { src: "assets/p030.jpg", alt: "Premier dodo ensemble" },
+              { src: "assets/p031.jpg", alt: "Selfie du premier dodo ensemble" }
+            ]
+          },
+          {
+            date: "Novembre 2025",
+            place: "BDS",
+            title: "Le week-end BDS",
+            text: [
+              "On était au week-end BDS avec tout le monde. La date exacte est peut-être à vérifier, mais l'ambiance est claire : l'asso, le groupe, les déguisements, les moments un peu absurdes qui deviennent des souvenirs.",
+              "Emma apparaît dans cette tenue rouge, au milieu d'un décor qui sent le week-end étudiant. C'est un morceau de notre histoire parce que le BDS a longtemps été autour de nous, presque comme un décor permanent."
+            ],
+            detail: "Le détail que j'aime : nos souvenirs ne sont pas seulement à deux, ils sont aussi remplis des gens et des assos qui nous ont rapprochés.",
+            images: [
+              { src: "assets/p036.jpg", alt: "Emma pendant le week-end BDS", className: "tall" }
+            ]
+          },
+          {
+            date: "28 novembre 2025",
+            place: "Premier restaurant",
+            title: "Le resto gagné au loto",
+            text: [
+              "On était à notre premier restaurant ensemble. C'était un restaurant gagné au loto, donc déjà l'histoire avait décidé de ne pas être trop normale.",
+              "Sur les photos, Emma a ce mélange de classe et de grimace qui résume assez bien la soirée : un vrai rendez-vous, mais sans perdre le côté drôle. Il y a le plat, le verre, le dessert, et surtout cette impression que tout devenait plus sérieux sans devenir lourd."
+            ],
+            detail: "Le détail que j'aime : gagner un restaurant au loto pour en faire un premier vrai souvenir à deux, c'est difficile à battre.",
+            images: [
+              { src: "assets/p044.jpg", alt: "Emma au restaurant" },
+              { src: "assets/p050.jpg", alt: "Emma au premier restaurant ensemble", className: "feature" },
+              { src: "assets/p058.jpg", alt: "Emma souriante au restaurant" },
+              { src: "assets/p066.jpg", alt: "Dessert au restaurant" }
+            ]
+          },
+          {
+            date: "1er décembre 2025",
+            place: "Bordeaux",
+            title: "Première fois d'Emma à Bordeaux",
+            text: [
+              "On était à Bordeaux pendant notre semaine de révisions. C'était la première fois d'Emma à Bordeaux, et on était en cours ensemble.",
+              "Les images ont cette énergie de pause au milieu du travail : lunettes, café, table, endroit chaleureux. Même quand on était censés réviser, on fabriquait déjà des souvenirs qui dépassaient les cours."
+            ],
+            detail: "Le détail que j'aime : les révisions auraient pu être juste pénibles ; avec toi, elles ont eu une ville autour.",
+            images: [
+              { src: "assets/p068.jpg", alt: "Emma à Bordeaux" },
+              { src: "assets/p069.jpg", alt: "Emma à Bordeaux" }
+            ]
+          },
+          {
+            date: "4 décembre 2025",
+            place: "Révisions",
+            title: "Le pain sans raison",
+            text: [
+              "On révisait le management stratégique. Et là, Emma s'est levée pour faire du pain, pour aucune raison particulière.",
+              "Les photos racontent parfaitement la scène : la pâte énorme, la cuisine, la farine, et cette énergie très Emma de transformer une session de révisions en quelque chose d'imprévu. C'est absurde, tendre, et franchement inoubliable."
+            ],
+            detail: "Le détail que j'aime : certains couples ont des grandes déclarations ; nous, on a aussi une pâte à pain gigantesque au milieu du management stratégique.",
+            images: [
+              { src: "assets/p070.jpg", alt: "Emma étire une pâte à pain", className: "wide" },
+              { src: "assets/p071.jpg", alt: "Emma fait du pain pendant les révisions" },
+              { src: "assets/p074.jpg", alt: "Emma avec la pâte à pain" }
+            ]
+          },
+          {
+            date: "9 décembre 2025",
+            place: "Toulouse",
+            title: "La très belle cafetière",
+            text: [
+              "On achetait une très belle cafetière. Sur les photos, Emma tient le carton dans la rue illuminée, avec cette fierté un peu disproportionnée qu'on peut avoir pour un objet du quotidien.",
+              "C'était notre petite période passion café. Pas un grand événement, pas une grande annonce, juste un détail de vie commune avant l'heure : choisir un truc, le porter, le trouver important parce que c'était à nous."
+            ],
+            detail: "Le détail que j'aime : la cafetière a l'air presque aussi importante qu'un trophée.",
+            images: [
+              { src: "assets/p076.jpg", alt: "Emma avec la cafetière dans Toulouse" },
+              { src: "assets/p077.jpg", alt: "Emma avec la cafetière dans la rue" },
+              { src: "assets/p078.jpg", alt: "Emma avec la cafetière" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "tenerife",
+        label: "Chapitre 3",
+        title: "Tenerife, le grand chapitre au soleil",
+        intro: "Dans les photos de Tenerife, il y a tout : l'arrivée, les cafés, la mer, les falaises, le bateau, les baleines, les restaurants, la plage et les couchers de soleil. C'est le premier gros voyage qui raconte vraiment nous deux.",
+        events: [
+          {
+            date: "12-13 décembre 2025",
+            place: "Arrivée à Tenerife",
+            title: "Premier café, premier matin",
+            text: [
+              "On venait d'arriver à Tenerife. Les premières photos sont celles du café, du petit-déj, du soleil et de cette lumière qui fait immédiatement oublier Toulouse.",
+              "On voit Emma posée au bord de l'eau, puis le premier repas à l'appartement ou à l'hôtel. Rien n'est encore spectaculaire, mais tout sent le début des vacances : les valises pas complètement défaites, les habitudes pas encore prises, et l'envie de profiter de chaque heure."
+            ],
+            detail: "Le détail que j'aime : le voyage commence vraiment avec un café. Évidemment.",
+            images: [
+              { src: "assets/p083.jpg", alt: "Premier café à Tenerife", className: "feature" },
+              { src: "assets/p085.jpg", alt: "Premier repas à Tenerife" },
+              { src: "assets/p086.jpg", alt: "Premier repas à Tenerife" },
+              { src: "assets/p087.jpg", alt: "Emma au soleil à Tenerife" },
+              { src: "assets/p094.jpg", alt: "Emma souriante au petit-déjeuner" },
+              { src: "assets/p096.jpg", alt: "Restaurant en terrasse à Tenerife" }
+            ]
+          },
+          {
+            date: "14 décembre 2025",
+            place: "Costa Adeje",
+            title: "Le bateau pour voir les baleines",
+            text: [
+              "On était partis en bateau depuis Costa Adeje pour voir les baleines. Sur les images, il y a la mer brillante, les lunettes de soleil, les falaises, les cheveux au vent et les selfies où on a l'air juste heureux d'être là.",
+              "Certaines photos sont très posées, d'autres complètement prises dans le mouvement. C'est ce qui rend la série belle : elle ne montre pas seulement le paysage, elle montre aussi la façon dont on s'amusait dedans."
+            ],
+            detail: "Le détail que j'aime : on était venus voir les baleines, mais les photos racontent surtout nous deux sur le bateau.",
+            images: [
+              { src: "assets/p120.jpg", alt: "Selfie sur le bateau à Tenerife" },
+              { src: "assets/p124.jpg", alt: "Nous deux devant les falaises" },
+              { src: "assets/p126.jpg", alt: "Nous deux sur le bateau", className: "feature" },
+              { src: "assets/p130.jpg", alt: "Moment sur le bateau" },
+              { src: "assets/p138.jpg", alt: "Emma boit un verre sur le bateau" },
+              { src: "assets/p147.jpg", alt: "Emma souriante sur le bateau" }
+            ]
+          },
+          {
+            date: "14 décembre 2025",
+            place: "Tenerife",
+            title: "Le tunnel lumineux et la montagne",
+            text: [
+              "Dans la même période, il y a ces photos du tunnel lumineux et du point de vue en montagne. On devine une journée qui s'étire : on passe de la mer aux lumières, puis aux paysages plus grands que nous.",
+              "Le tunnel a quelque chose de presque cinématographique, avec Emma au milieu des petites lumières. La photo de montagne, elle, donne l'impression d'une carte postale qu'on aurait réussi à rendre personnelle."
+            ],
+            detail: "Le détail que j'aime : Tenerife avait des décors énormes, mais tu arrivais quand même à prendre toute la place dans la photo.",
+            images: [
+              { src: "assets/p153.jpg", alt: "Emma dans un tunnel lumineux" },
+              { src: "assets/p155.jpg", alt: "Emma dans le tunnel lumineux" },
+              { src: "assets/p158.jpg", alt: "Nous deux devant un paysage de montagne", className: "wide" }
+            ]
+          },
+          {
+            date: "16 décembre 2025",
+            place: "Face à la mer",
+            title: "Une date très simple, très bien",
+            text: [
+              "On était tous les deux pour une date très sympa. La photo face à la mer dit presque tout : une table, deux assiettes, l'eau juste derrière, et nous au milieu.",
+              "Ce n'est pas le moment le plus bruyant du voyage. C'est plutôt un souvenir calme, celui d'un repas où on se sent loin de tout, bien installés dans une parenthèse."
+            ],
+            detail: "Le détail que j'aime : la meilleure partie, ce n'est pas le décor. C'est le fait qu'on avait l'air exactement à notre place.",
+            images: [
+              { src: "assets/p159.jpg", alt: "Date face à la mer à Tenerife", className: "wide" }
+            ]
+          },
+          {
+            date: "17 décembre 2025",
+            place: "Plage et coucher de soleil",
+            title: "Le sable, l'eau, le livre et la lumière",
+            text: [
+              "On était à la plage, puis au coucher de soleil. Les photos sont pleines de petits fragments : les câlins dans l'eau, les cheveux mouillés, le sable sur les serviettes, le livre ouvert, les regards fatigués par une bonne journée.",
+              "La série du soir a une lumière incroyable. On voit Emma rire, puis le soleil descendre derrière la mer. C'est un des moments où la photo n'a presque pas besoin d'explication : elle montre une journée qui a été douce du début à la fin."
+            ],
+            detail: "Le détail que j'aime : on dirait qu'à ce moment-là, le voyage avait trouvé son rythme.",
+            images: [
+              { src: "assets/p172.jpg", alt: "Nous deux dans l'eau à Tenerife" },
+              { src: "assets/p181.jpg", alt: "Lecture sur la plage" },
+              { src: "assets/p188.jpg", alt: "Silhouette au coucher de soleil", className: "feature" },
+              { src: "assets/p191.jpg", alt: "Emma au coucher de soleil" },
+              { src: "assets/p203.jpg", alt: "Selfie au bord de la mer" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "famille",
+        label: "Chapitre 4",
+        title: "Entrer dans les familles et les vrais moments",
+        intro: "Après Tenerife, il y a Noël, le nouvel an, les sorties, la famille, les week-ends et les cadeaux. Les photos deviennent plus quotidiennes, mais aussi plus installées.",
+        events: [
+          {
+            date: "21 décembre 2025",
+            place: "Noël avec mon père",
+            title: "La première fois avec ma famille",
+            text: [
+              "On fêtait Noël avec mon père. C'était la première fois qu'Emma fêtait Noël avec ma famille.",
+              "Les photos de la grande planche apéro ont ce côté maison, repas long, table pleine, gens autour. Ce n'est pas forcément spectaculaire, mais c'est un vrai passage : Emma n'était plus seulement dans mes soirées ou mes voyages, elle entrait dans une partie plus familiale de ma vie."
+            ],
+            detail: "Le détail que j'aime : la table est pleine, et toi tu fais déjà partie du décor.",
+            images: [
+              { src: "assets/p213.jpg", alt: "Repas de Noël avec la famille" },
+              { src: "assets/p214.jpg", alt: "Table de Noël avec la famille" }
+            ]
+          },
+          {
+            date: "31 décembre 2025",
+            place: "Nouvel an",
+            title: "Passer l'année ensemble",
+            text: [
+              "On était au nouvel an avec mes potes, les potes de Quentin mon cousin, et Nicolaas mon autre cousin. Les photos ont l'ambiance classique du réveillon : les habits noirs, les verres rouges, les poses de groupe, le sapin, la musique pas loin.",
+              "Ce moment compte parce qu'on passait une frontière symbolique ensemble. On laissait l'année des débuts derrière nous, et on entrait dans la suivante avec déjà beaucoup trop de souvenirs pour faire semblant que c'était anodin."
+            ],
+            detail: "Le détail que j'aime : on commence 2026 entourés, mais la frise sait très bien qui elle regarde.",
+            images: [
+              { src: "assets/p215.jpg", alt: "Nouvel an avec des amis et la famille" },
+              { src: "assets/p216.jpg", alt: "Photo de groupe au nouvel an" },
+              { src: "assets/p217.jpg", alt: "Nouvel an avec des amis" }
+            ]
+          },
+          {
+            date: "16 janvier 2026",
+            place: "Sortie",
+            title: "La fête et les photos dodo",
+            text: [
+              "On était en sortie, puis il y a ces photos dodo. C'est exactement le genre de moment que je voulais garder, parce qu'il raconte l'après : la fatigue, le calme, la confiance.",
+              "Il y a d'abord les photos de soirée avec les sweats assortis et les verres, puis Emma endormie, cachée dans la couette. C'est drôle, tendre, et beaucoup plus intime qu'une photo parfaitement posée."
+            ],
+            detail: "Le détail que j'aime : les photos dodo ne cherchent pas à être jolies, elles cherchent juste à être vraies.",
+            images: [
+              { src: "assets/p221.jpg", alt: "Soirée avec des amis" },
+              { src: "assets/p223.jpg", alt: "Photo de couple en soirée" },
+              { src: "assets/p224.jpg", alt: "Emma endormie" },
+              { src: "assets/p225.jpg", alt: "Emma endormie dans la couette" }
+            ]
+          },
+          {
+            date: "23 janvier 2026",
+            place: "WES BDS",
+            title: "Le week-end pas parfait",
+            text: [
+              "On était au WES, le week-end ski organisé par le BDS. Il y a eu des tensions, donc ce moment reste volontairement plus court dans la frise.",
+              "Mais je ne voulais pas l'effacer. Une histoire réelle n'est pas faite seulement de photos faciles. Ce week-end fait partie du chemin, même s'il n'a pas besoin de prendre toute la lumière."
+            ],
+            detail: "Le détail que j'aime : garder ce moment sans l'idéaliser, c'est aussi raconter les choses honnêtement.",
+            images: [
+              { src: "assets/p243.jpg", alt: "Groupe pendant le WES BDS" },
+              { src: "assets/p244.jpg", alt: "Groupe pendant le WES BDS" },
+              { src: "assets/p247.jpg", alt: "Emma aux fléchettes" }
+            ]
+          },
+          {
+            date: "31 janvier 2026",
+            place: "Ski avec ma famille",
+            title: "La neige avec toi",
+            text: [
+              "On est partis au ski avec ma famille. C'était très cool, un vrai bon moment partagé.",
+              "Les photos de groupe dans la neige ont quelque chose de simple et heureux : les vestes, les bonnets, la table dehors, les joues rouges, l'air froid. Emma est là au milieu de ma famille, et ça a l'air naturel."
+            ],
+            detail: "Le détail que j'aime : parfois le plus important, c'est justement quand quelqu'un trouve naturellement sa place.",
+            images: [
+              { src: "assets/p248.jpg", alt: "Ski avec la famille" },
+              { src: "assets/p249.jpg", alt: "Groupe au ski avec la famille" },
+              { src: "assets/p250.jpg", alt: "Groupe au ski avec la famille" }
+            ]
+          },
+          {
+            date: "5 février 2026",
+            place: "Cours de cuisine",
+            title: "Le cadeau qu'on a vécu",
+            text: [
+              "Emma m'avait offert un cours de cuisine, et on l'a fait ensemble. Les photos montrent la cuisine, les assiettes, le tablier, les gestes, puis nous deux assis avec les plats.",
+              "C'est le genre de cadeau qui reste parce qu'il n'est pas seulement un objet. C'était une expérience partagée, un moment où on apprend, où on rate peut-être un truc, où on goûte, et où on repart avec autre chose qu'une recette."
+            ],
+            detail: "Le détail que j'aime : tu m'as offert un souvenir déguisé en cours de cuisine.",
+            images: [
+              { src: "assets/p253.jpg", alt: "Emma pendant le cours de cuisine" },
+              { src: "assets/p257.jpg", alt: "Nous deux au cours de cuisine", className: "feature" },
+              { src: "assets/p258.jpg", alt: "Nous deux au cours de cuisine" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "voyages",
+        label: "Chapitre 5",
+        title: "Bordeaux, Paris, et les parenthèses à deux",
+        intro: "Les voyages ont une couleur particulière : on marche plus, on parle plus, on prend plus de photos, et on revient avec des petits repères qui n'appartiennent qu'à nous.",
+        events: [
+          {
+            date: "20-21 février 2026",
+            place: "Bordeaux",
+            title: "Le verre à côté de la Cité du Vin",
+            text: [
+              "On était à Bordeaux pour un week-end. On a bu un verre à côté de la Cité du Vin, avec des discussions importantes.",
+              "Les photos de terrasse ont cette lumière bleue du soir, les verres sur la table, les manteaux, les sourires un peu sérieux. On sent que ce n'était pas juste un week-end pour sortir : c'était aussi un moment où on parlait vraiment."
+            ],
+            detail: "Le détail que j'aime : il y a des discussions qui changent la place d'un week-end dans une histoire.",
+            images: [
+              { src: "assets/p276.jpg", alt: "Emma à une terrasse près de la Cité du Vin" },
+              { src: "assets/p277.jpg", alt: "Emma à Bordeaux le soir" },
+              { src: "assets/p281.jpg", alt: "Nous deux à Bordeaux" },
+              { src: "assets/p282.jpg", alt: "Nous deux à Bordeaux" },
+              { src: "assets/p283.jpg", alt: "Photo souvenir à la Cité du Vin" }
+            ]
+          },
+          {
+            date: "25-28 février 2026",
+            place: "Paris",
+            title: "Le Salon de l'Agriculture et tout le reste",
+            text: [
+              "On était partis à Paris pour faire le Salon de l'Agriculture. Mais dans les photos, il y a beaucoup plus que le salon : les cafés, les visites, les vues, les selfies en hauteur, le vent, la Tour Eiffel au fond.",
+              "On a fait pas mal de choses là-bas, et ça se voit. Les photos près de l'Arc de Triomphe et celles avec Paris derrière nous donnent l'impression d'une vraie petite parenthèse : pas seulement un déplacement, mais des vacances très cool."
+            ],
+            detail: "Le détail que j'aime : sur les photos de Paris, même le vent a l'air de vouloir participer.",
+            images: [
+              { src: "assets/p285.jpg", alt: "Nous deux à un café à Paris" },
+              { src: "assets/p286.jpg", alt: "Selfie à Paris" },
+              { src: "assets/p293.jpg", alt: "Nous deux avec Paris derrière" },
+              { src: "assets/p301.jpg", alt: "Nous deux devant la Tour Eiffel", className: "feature" },
+              { src: "assets/p306.jpg", alt: "Vue de Paris avec Emma" },
+              { src: "assets/p311.jpg", alt: "Salon de l'Agriculture" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "distance",
+        label: "Chapitre 6",
+        title: "La dernière soirée avant la distance",
+        intro: "Mars change le ton de la frise. Il y a encore la fête, les déguisements, les photos absurdes, mais aussi le départ au Pérou et cette nouvelle façon d'être ensemble malgré l'absence.",
+        events: [
+          {
+            date: "7 mars 2026",
+            place: "50 ans de mon tonton",
+            title: "La fête avant le Pérou",
+            text: [
+              "On se préparait pour les 50 ans de mon tonton, en soirée déguisée. Les photos commencent dans la salle de bain, avec Emma en robe blanche, puis basculent dans la soirée : lumière violette, ballons, photomaton, sourires, poses qui partent dans tous les sens.",
+              "C'était aussi la dernière soirée avant qu'Emma parte au Pérou. Donc le moment a un double poids : la joie de la fête, et déjà cette idée que quelque chose allait changer juste après."
+            ],
+            detail: "Le détail que j'aime : on dirait une soirée légère, mais elle porte déjà tout le départ qui arrive.",
+            images: [
+              { src: "assets/p314.jpg", alt: "Emma se prépare pour la soirée déguisée" },
+              { src: "assets/p319.jpg", alt: "Emma se prépare pour la soirée" },
+              { src: "assets/p323.jpg", alt: "Emma pendant la soirée", className: "feature" },
+              { src: "assets/p327.jpg", alt: "Photo du photomaton" },
+              { src: "assets/p328.jpg", alt: "Nous deux après la soirée" }
+            ]
+          },
+          {
+            date: "10 mars 2026",
+            place: "Départ au Pérou",
+            title: "Le début de la distance",
+            text: [
+              "On était au moment de son départ au Pérou. Les photos dans le transport ou le lieu de départ ont ce mélange bizarre : on sourit, mais on sait très bien que ce n'est pas un moment comme les autres.",
+              "Elle partait jusqu'à ce que je la rejoigne le 3 juillet 2026. Ce point compte parce que l'histoire ne s'arrête pas là ; elle change juste de forme pendant quelque temps."
+            ],
+            detail: "Le détail que j'aime : même dans un départ, les photos gardent un bout de nous ensemble.",
+            images: [
+              { src: "assets/p329.jpg", alt: "Départ d'Emma au Pérou" },
+              { src: "assets/p330.jpg", alt: "Départ d'Emma au Pérou" }
+            ]
+          },
+          {
+            date: "15 mars 2026",
+            place: "Gala",
+            title: "Emma en FaceTime",
+            text: [
+              "Comme elle n'était pas là au gala, on avait quand même une photo avec elle en FaceTime. Abdel est sur la photo.",
+              "C'est une image drôle et touchante à la fois : elle n'était pas physiquement là, mais on l'a quand même fait entrer dans le souvenir. Et au fond, c'est exactement ce que la distance oblige à apprendre : trouver des façons un peu bricolées, mais sincères, de rester présents."
+            ],
+            detail: "Le détail que j'aime : même absente, tu avais ta place dans la photo.",
+            images: [
+              { src: "assets/p331.jpg", alt: "Photo de gala avec Emma en FaceTime et Abdel", className: "tall" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const chaptersRoot = document.querySelector("#chapters");
+
+    function imageButton(image) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `image-frame ${image.className || ""}`.trim();
+      button.setAttribute("aria-label", image.alt);
+      const img = document.createElement("img");
+      img.src = image.src;
+      img.alt = image.alt;
+      img.loading = "lazy";
+      button.appendChild(img);
+      button.addEventListener("click", () => openLightbox(image.src, image.alt));
+      return button;
+    }
+
+    chapters.forEach((chapter) => {
+      const section = document.createElement("section");
+      section.className = "chapter";
+      section.id = chapter.id;
+
+      const head = document.createElement("div");
+      head.className = "chapter-head";
+      head.innerHTML = `
+        <div>
+          <div class="chapter-label">${chapter.label}</div>
+          <h2>${chapter.title}</h2>
+        </div>
+        <p>${chapter.intro}</p>
+      `;
+      section.appendChild(head);
+
+      const events = document.createElement("div");
+      events.className = "events";
+
+      chapter.events.forEach((event) => {
+        const article = document.createElement("article");
+        article.className = "event";
+
+        const copy = document.createElement("div");
+        copy.className = "event-copy";
+        copy.innerHTML = `
+          <div class="event-kicker">
+            <span class="event-date">${event.date}</span>
+            <span class="place">${event.place}</span>
+          </div>
+          <h3>${event.title}</h3>
+          ${event.text.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+          <div class="detail"><strong>Détail que j'aime :</strong> ${event.detail.replace("Le détail que j'aime : ", "")}</div>
+        `;
+
+        const images = document.createElement("div");
+        images.className = `images count-${Math.min(event.images.length, 3)}`;
+        event.images.forEach((image) => images.appendChild(imageButton(image)));
+
+        article.appendChild(copy);
+        article.appendChild(images);
+        events.appendChild(article);
+      });
+
+      section.appendChild(events);
+      chaptersRoot.appendChild(section);
+    });
+
+    const lightbox = document.querySelector("#lightbox");
+    const lightboxImage = lightbox.querySelector("img");
+    const closeButton = lightbox.querySelector(".close");
+
+    function openLightbox(src, alt) {
+      lightboxImage.src = src;
+      lightboxImage.alt = alt;
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      closeButton.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImage.removeAttribute("src");
+    }
+
+    closeButton.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
